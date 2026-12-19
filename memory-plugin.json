@@ -1,0 +1,11 @@
+{
+  "schema_version": "2.0",
+  "id": "design-review",
+  "documents": [
+    {
+      "target": "design-review.md",
+      "sources": ["**/*"],
+      "generator": {"path": "scripts/generate_memory.py"}
+    }
+  ]
+}

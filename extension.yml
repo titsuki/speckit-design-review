@@ -1,0 +1,19 @@
+schema_version: "1.0"
+extension:
+  id: design-review
+  name: Spec Kit Design Review
+  version: "0.2.0"
+  description: Explain a feature design and review its assumptions automatically or in dialogue.
+requires:
+  speckit_version: ">=1.0.4,<2.0.0"
+  tools:
+    - name: python3
+      version: ">=3.11"
+      required: true
+provides:
+  commands:
+    - name: speckit.design-review.run
+      file: commands/review.md
+      description: Write an English design review and a Japanese translation using Gemini
+      aliases:
+        - speckit.design-review
