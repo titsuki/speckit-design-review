@@ -97,3 +97,9 @@ python3 -m unittest discover -s tests -v
 ```
 
 The suite uses disposable projects and local translation fixtures. Registration tests require `specify`. Memory integration tests also require `../speckit-memory` or `SPECKIT_MEMORY_PATH`. Tests with missing prerequisites are skipped.
+
+## License
+
+This project's original code and documentation are licensed under the [Apache License, Version 2.0](LICENSE).
+
+The project does not license the [excerpts from Scott Berkun’s *Making Things Happen*](references/questions.md#the-list-of-questions) under Apache 2.0. Please follow the [editorial guidelines](references/questions.md#editorial-guidelines) when modifying or redistributing the review guide.

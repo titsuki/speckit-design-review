@@ -56,11 +56,24 @@ The introduction below and the **Original Questions** in groups 1–13 are quote
 
 This extension adds the group headings, interview topics and review guidance.
 
-There are some questions that need to be asked in every spec review based on the common things people have seen go wrong over the years. Even if asking tough questions doesn’t find specific issues, they do force the team to think more critically about what they are doing. Remember, this isn’t a final exam—it’s OK for everyone to know what the questions will be before they show up. It’s in your interest to make sure everyone walks into the review prepared.
+### Editorial Guidelines
 
-Because designing and spec writing are optimistic processes, it’s up to the people in the review to be skeptical and probe for things that might have been overlooked. (Be careful not to be mean. Being critical does not require going out of your way to be cruel or to make people feel bad. If a team is woefully under prepared for spec reviews, the responsibility is often as much on the team leaders as the individuals.) Even if the team knows the right questions, someone has to push and dig to make sure real answers come out.
+Please respect the original author's work when modifying or redistributing this document.
 
-Here’s my list, although I encourage you to revise these questions and add your own:
+- Preserve the attribution and clearly distinguish quoted material from original contributions.
+- Keep quotations limited to what is necessary for the purpose of the review guidance.
+- Preserve the original wording of quoted questions. Do not paraphrase them to circumvent copyright restrictions.
+- When modifying the document, reassess whether the extent and purpose of the quotations remain appropriate.
+
+These guidelines express the project's editorial principles and do not impose additional restrictions on the Apache License, Version 2.0.
+
+### Introduction by Scott Berkun
+
+> There are some questions that need to be asked in every spec review based on the common things people have seen go wrong over the years. Even if asking tough questions doesn’t find specific issues, they do force the team to think more critically about what they are doing. Remember, this isn’t a final exam—it’s OK for everyone to know what the questions will be before they show up. It’s in your interest to make sure everyone walks into the review prepared.
+>
+> Because designing and spec writing are optimistic processes, it’s up to the people in the review to be skeptical and probe for things that might have been overlooked. (Be careful not to be mean. Being critical does not require going out of your way to be cruel or to make people feel bad. If a team is woefully under prepared for spec reviews, the responsibility is often as much on the team leaders as the individuals.) Even if the team knows the right questions, someone has to push and dig to make sure real answers come out.
+>
+> Here’s my list, although I encourage you to revise these questions and add your own:
 
 ## 1. Work coverage
 
