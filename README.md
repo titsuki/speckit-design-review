@@ -90,6 +90,14 @@ The registered Document Plugin API 2.0 target remains `.specify/memory/design-re
 
 The generator only consumes the JSON provided by Memory. It never reads raw files, starts sync or writes memory directly. Review commands use Memory's public reader when available.
 
+## Releases
+
+See [CHANGELOG.md](CHANGELOG.md) for the changes in each version. The newest entry tracks `extension.version` in [extension.yml](extension.yml). Until the first release is tagged, its entry is a draft.
+
+Maintainers can use the repository's [`$bump-version` skill](.agents/skills/bump-version/SKILL.md) in Codex. For example, `$bump-version prepare 0.2.1` starts a `bump-0.2.1` branch and updates the manifest and changelog together. After review and merge, the skill tags the merged commit as `0.2.1` and uses that entry for the GitHub Release when publication is requested.
+
+Run `python3 .agents/skills/bump-version/scripts/release.py check` from the repository root to verify the version locally. GitHub Actions also checks bump branch names and release tags against the manifest. The maintainer skill is excluded from extension installations.
+
 ## Tests
 
 ```bash
