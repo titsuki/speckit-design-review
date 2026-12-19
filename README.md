@@ -11,10 +11,12 @@ The CSV example illustrates a fictional interview and its Japanese translation.
 
 ## Installation
 
-Use Spec Kit 1.0.4, Python 3.11 or later, Linux or macOS, and a supported coding agent. No extra Python packages are needed. In the project you want to review, run:
+Use Spec Kit 1.0.4, Python 3.11 or later, Linux or macOS, and a supported coding agent. No extra Python packages are needed.
+
+Run the following command from the project you want to review. Replace `/path/to/speckit-design-review` with the path to your local clone of this repository.
 
 ```bash
-specify extension add "$HOME/Programs/speckit-design-review" --dev
+specify extension add "/path/to/speckit-design-review" --dev
 ```
 
 Add `--force` to the same command to update a previous installation. Existing feature files named `design-review.md` remain untouched. On the first English review, the agent consults the legacy file for past decisions and unresolved questions. The original interview log stays there. Resume uses the new English history.
@@ -79,10 +81,10 @@ The JSON includes pending question Q004 and `translation_status` (`missing`, `cu
 
 ## Optional Spec Kit Memory integration
 
-Install both extensions in the same target project. If Memory is already present, skip the first line.
+Run both commands from the same target project. Replace `/path/to/speckit-memory` with the path to your local clone of Spec Kit Memory. If Memory is already installed, skip the first command.
 
 ```bash
-specify extension add "$HOME/Programs/speckit-memory" --dev
+specify extension add "/path/to/speckit-memory" --dev
 python3 .specify/extensions/memory/scripts/speckit_memory.py plugins
 ```
 
