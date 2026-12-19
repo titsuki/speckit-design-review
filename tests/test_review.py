@@ -368,6 +368,9 @@ class ReviewTests(unittest.TestCase):
         constitution = self.root / ".specify/memory/constitution.md"
         before = constitution.read_bytes()
         self.run_cmd("specify", "extension", "add", REPO, "--dev")
+        version = (REPO / "CHANGELOG.md").read_text().splitlines()[0].removeprefix("# New in ").removesuffix(":")
+        self.assertIn(f"Spec Kit Design Review (v{version})", self.run_cmd("specify", "extension", "list"))
+        self.assertFalse((self.root / ".specify/extensions/design-review/.agents").exists())
         prompt = (self.root / command).read_text()
         self.assertIn("$ARGUMENTS", prompt)
         self.assertLess(prompt.index("references/questions.md"), prompt.index("references/report.md"))

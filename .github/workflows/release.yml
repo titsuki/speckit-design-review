@@ -1,0 +1,23 @@
+name: Release consistency
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  version:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the extension, changelog and release ref
+        run: |
+          ref="${GITHUB_HEAD_REF:-$GITHUB_REF_NAME}"
+          helper=.agents/skills/bump-version/scripts/release.py
+          if [[ "$GITHUB_REF_TYPE" == tag ]]; then
+            python3 "$helper" check "$ref"
+          elif [[ "$ref" == bump-* ]]; then
+            python3 "$helper" check "${ref#bump-}"
+          else
+            python3 "$helper" check
+          fi
+      - run: python3 -m unittest discover -s tests -p test_release.py -v

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Release Spec Kit Design Review"
+  short_description: "Prepare, review and release a Design Review version"
+  default_prompt: "Use $bump-version to prepare the next Spec Kit Design Review release for review."
