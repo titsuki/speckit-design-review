@@ -92,6 +92,14 @@ class TranslationTests(unittest.TestCase):
             self.translate(japanese_fixture(BODY))
         self.assertEqual(self.ja.read_text(), "human translation")
 
+    def test_csv_translation_matches_fresh_render(self):
+        sample = REPO / "examples/csv/specs/001-sales"
+        body = review.unpack((sample / self.en.name).read_text())[1]
+        existing = (sample / self.ja.name).read_bytes()
+        report = existing.decode()
+        japanese = report[report.index("## 1. "):].strip()
+        self.assertEqual(translation.render(body, japanese), existing)
+
     def test_reuse_existing_csv_translation(self):
         sample = REPO / "examples/csv/specs/001-sales"
         self.en.write_bytes((sample / self.en.name).read_bytes())
