@@ -40,6 +40,8 @@ For example, a failed delivery might reveal two choices. Should issuing an invoi
 
 Use the ten report headings verbatim and in order. Replace all placeholders, adapt the Mermaid diagram to the actual operation and repeat decision and scenario blocks as needed. Use level-three headings inside sections. Aim for a five-minute read.
 
+In section 5, give each risk or failure mode its own level-three heading with two short subsections, **Problem and impact** and **Mitigation**. Distinguish existing safeguards from proposed measures. Where relevant, include detection, recovery and residual risk under **Mitigation**.
+
 Make the first sentence of each paragraph useful on its own. Name the operation, person or decision and the consequence. Explain the cause with a concrete event. Express uncertainty in the sentence containing the claim. Reserve standalone status labels for tables and interview records.
 
 | Weak opening | Opening that gives the reader context |

@@ -276,9 +276,12 @@ class ReviewTests(unittest.TestCase):
     def test_report_skeleton_matches_save_format(self):
         template = (REPO / "references/report.md").read_text(encoding="utf-8")
         self.assertEqual(re.findall(r"^## \d+\. (.+)$", template, re.M), list(review.HEADINGS))
+        risks = template.split("## 5. ", 1)[1].split("## 6. ", 1)[0]
+        self.assertRegex(risks, r"(?m)^### \[.+\]$")
+        self.assertEqual(re.findall(r"^#### (.+)$", risks, re.M), ["Problem and impact", "Mitigation"])
         prose = re.sub(r"^```mermaid\n.*?^```$", "", template, flags=re.M | re.S)
         for line in prose.splitlines():
-            if line and not line.startswith(("## ", "### ", "|")):
+            if line and not line.startswith(("## ", "### ", "#### ", "|")):
                 self.assertRegex(line, r"^\[[^\]]+\]$", "Keep review guidance in questions.md")
         review.validate_body(re.sub(r"\[[^\[\]\n]+\]", "Sample answer", template))
 

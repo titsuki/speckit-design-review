@@ -38,7 +38,15 @@ flowchart LR
 
 ## 5. Risks and Failure Modes
 
-[Scenario, effect, detection, recovery and remaining risk]
+### [Specific risk or failure mode]
+
+#### Problem and impact
+
+[What triggers the failure, who is affected and what goes wrong]
+
+#### Mitigation
+
+[Existing safeguards, proposed measures and any remaining risk]
 
 ## 6. What Would We Have to Rewrite if Our Assumptions Changed?
 
