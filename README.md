@@ -7,7 +7,7 @@ The coding agent reviews the feature in English and translates its final report 
 | [design-review.en.md](examples/csv/specs/001-sales/design-review.en.md) | Authoritative review, diagrams, decisions, interview history and manual notes |
 | [design-review.ja.md](examples/csv/specs/001-sales/design-review.ja.md) | Japanese edition of the ten report sections, with the same IDs and diagrams |
 
-The CSV example illustrates a fictional interview and its Japanese translation.
+The linked reports are unedited output from **Spec Kit Design Review v0.2.1** with Spec Kit 1.0.4 and Codex CLI 0.171.0. A fresh Codex session ran `$speckit-design-review` in the default automatic mode using only the CSV example's [specification](examples/csv/specs/001-sales/spec.md), [plan](examples/csv/specs/001-sales/plan.md) and [tasks](examples/csv/specs/001-sales/tasks.md).
 
 ## Installation
 
@@ -71,13 +71,13 @@ Feature discovery checks `--feature`, `SPECIFY_FEATURE_DIRECTORY`, `.specify/fea
 - After the final English save, the same agent translates only the ten report sections and sends Japanese Markdown to `translate --revision REV` on standard input. The helper checks the line count, headings, IDs, numbers, tables and fenced blocks before saving. These checks cannot establish translation accuracy.
 - If validation fails, the English report and any previous translation remain intact. Use `--translate-only` to retry. A current translation is reused. The helper refuses to overwrite manually edited or unmanaged files.
 
-To inspect the sample locally, run this from the extension root:
+Run this command from the extension root to inspect the CSV example.
 
 ```bash
-python3 scripts/review.py --feature examples/csv/specs/001-sales --interactive --resume context
+python3 scripts/review.py --feature examples/csv/specs/001-sales --auto context
 ```
 
-The JSON includes pending question Q004 and `translation_status` (`missing`, `current`, `stale` or `protected`).
+The sample returns `"translation_status": "current"`. Automatic mode skips the interview, so `history` and `pending` are empty. Section 10 lists the four unresolved findings.
 
 ## Optional Spec Kit Memory integration
 

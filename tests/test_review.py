@@ -118,24 +118,31 @@ class ReviewTests(unittest.TestCase):
         (self.folder / "tasks.md").write_text("T001")
         self.assertEqual(self.call("context")["tasks"], "available")
 
-    def test_example_resume_then_regenerate(self):
+    def test_automatic_example_then_resume_interview_and_regenerate(self):
         folder = shutil.copytree(REPO / "examples/csv/specs/001-sales", self.root / "sample")
-        review = folder / "design-review.en.md"
-        args = ["--feature", "sample", "--interactive", "--resume"]
-        original = self.call(*args, "context")
-        self.assertEqual([q["id"] for q in original["pending"]], ["Q004"])
-        answered = self.call(*args, "record", "--id", "Q004", "--status", "Confirmed",
-                             "--revision", original["revision"], data="The measurement is complete.")
-        self.assertEqual(answered["pending"], [])
+        report = folder / "design-review.en.md"
+        original = self.call("--feature", "sample", "--auto", "context")
+        self.assertEqual(original["history"], [])
+        self.assertEqual(original["pending"], [])
         self.assertEqual(original["translation_status"], "current")
-        self.assertEqual(answered["history"][:-1], original["history"][:-1])
-        body = review.read_text().partition(" -->\n")[2].partition("\n\n## Interview History")[0]
-        updated = self.call("--feature", "sample", "--auto", "save", "--revision",
-                            answered["revision"], data=body.replace("Q004 is deferred", "Q004 is confirmed"))
+
+        args = ["--feature", "sample", "--interactive"]
+        asked = self.call(*args, "ask", "--topic", "risks", "--revision", original["revision"],
+                          data="Which date format does the export use?")
+        self.call(*args, "record", "--id", "Q001", "--status", "Deferred",
+                  "--revision", asked["revision"], data="Check with accounting.")
+        resumed = self.call(*args, "--resume", "context")
+        self.assertEqual([q["id"] for q in resumed["pending"]], ["Q001"])
+        self.assertEqual(resumed["translation_status"], "current")
+        answered = self.call(*args, "--resume", "record", "--id", "Q001", "--status", "Confirmed",
+                             "--revision", resumed["revision"], data="The export uses YYYY-MM-DD.")
+        self.assertEqual(answered["pending"], [])
+        body = review.unpack(report.read_text())[1]
+        updated = self.call(*args, "--resume", "save", "--revision", answered["revision"],
+                            data=body + "\n\nConfirmed (Q001). Dates use YYYY-MM-DD.")
         self.assertEqual(updated["history"], answered["history"])
         self.assertEqual(updated["translation_status"], "stale")
-        self.assertIn("Fictional example", review.read_text())
-        self.assertIn("The measurement is complete", review.read_text())
+        self.assertIn("The export uses YYYY-MM-DD.", report.read_text())
 
     def test_reject_concurrent_writers(self):
         revision = self.save()
