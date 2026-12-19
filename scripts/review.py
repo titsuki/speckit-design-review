@@ -8,8 +8,8 @@ import sys
 import tempfile
 from pathlib import Path
 
-import gemini
-from gemini import checksum as digest
+import translation
+from translation import checksum as digest
 
 REPORT = "design-review.en.md"
 TRANSLATION = "design-review.ja.md"
@@ -212,10 +212,14 @@ def execute(args):
             if not body:
                 raise ValueError("Save the English report first.")
             validate_body(body, allow_legacy=True)
-            if gemini.status(body, japanese) == "protected":
+            status = translation.status(body, japanese)
+            if status == "protected":
                 raise ValueError("Refusing to overwrite an edited or unmanaged Japanese report.")
-            if gemini.status(body, japanese) != "current":
-                updated = gemini.render(body)
+            if status != "current":
+                translated = sys.stdin.read().strip()
+                if not translated:
+                    raise ValueError("Supply the ten Japanese report sections on standard input.")
+                updated = translation.render(body, translated)
                 persist(ja_path, japanese, updated, evidence, english=previous)
                 japanese = updated
         elif args.action == "save":
@@ -247,7 +251,7 @@ def execute(args):
     return dict(sources, review=str(path.relative_to(root)),
                 revision=revision(previous), exists=bool(previous),
                 legacy_review=str(legacy.relative_to(root)) if legacy and legacy.is_file() else None,
-                translation=str(ja_path.relative_to(root)), translation_status=gemini.status(body, japanese),
+                translation=str(ja_path.relative_to(root)), translation_status=translation.status(body, japanese),
                 mode="interactive" if args.interactive else "auto", focus=args.focus,
                 pending=pending, history=entries)
 

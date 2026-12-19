@@ -1,13 +1,13 @@
 # Spec Kit Design Review
 
-Review a feature in English, then use Gemini to translate the final report into Japanese. The extension writes two files beside the feature's `spec.md` and `plan.md`.
+The coding agent reviews the feature in English and translates its final report into Japanese. The Python helper validates and saves both files locally. It needs no translation API key and makes no network requests. The extension writes two files beside the feature's `spec.md` and `plan.md`.
 
 | File | Purpose |
 |---|---|
 | [design-review.en.md](examples/csv/specs/001-sales/design-review.en.md) | Authoritative review, diagrams, decisions, interview history and manual notes |
 | [design-review.ja.md](examples/csv/specs/001-sales/design-review.ja.md) | Japanese edition of the ten report sections, with the same IDs and diagrams |
 
-The CSV example uses a fictional interview. The [Spec Kit Memory review](examples/speckit-memory/001-memory-sync/revised/compare.html#s3) pairs decisions with the original review questions. Both examples use illustrative Japanese translations prepared without calling Gemini.
+The CSV example illustrates a fictional interview and its Japanese translation.
 
 ## Installation
 
@@ -18,20 +18,6 @@ specify extension add "$HOME/Programs/speckit-design-review" --dev
 ```
 
 Add `--force` to the same command to update a previous installation. Existing feature files named `design-review.md` remain untouched. On the first English review, the agent consults the legacy file for past decisions and unresolved questions. The original interview log stays there. Resume uses the new English history.
-
-### Configure Gemini
-
-Make [a Gemini API key](https://ai.google.dev/gemini-api/docs/api-key) available to the process running your coding agent. The helper checks `GEMINI_API_KEY` first, then `GOOGLE_API_KEY`. Keep credentials out of the repository, prompts, CLI arguments and reports. For a temporary Bash session, start the agent in the same terminal after:
-
-```bash
-read -rsp 'Gemini API key: ' GEMINI_API_KEY
-echo
-export GEMINI_API_KEY
-```
-
-The helper calls Google's [generateContent API](https://ai.google.dev/api/generate-content) directly. The default is [gemini-3.8-flash](https://aistudio.google.com/docs/models/gemini-3.8-flash). Set `SPECKIT_GEMINI_MODEL` to select another Gemini model that supports this endpoint and structured JSON output. Gemini CLI login is independent of this API key.
-
-**Data sent to Google.** The final translation step sends the English text of the ten report sections, including tables and any decisions summarized there. Review only material you are authorized to share with Gemini. The helper excludes fenced code and diagrams, interview history, manual notes and raw project files. The reviewing agent still reads local sources as needed. API usage may incur charges.
 
 ## Usage
 
@@ -44,7 +30,7 @@ $speckit-design-review --interactive --resume
 $speckit-design-review --translate-only
 ```
 
-Use `/speckit-design-review` in Claude Code or `/speckit.design-review` in Gemini CLI. The canonical command is `speckit.design-review.run`.
+Use `/speckit-design-review` in Claude Code. The canonical command is `speckit.design-review.run`.
 
 | Option | Behavior |
 |---|---|
@@ -80,10 +66,10 @@ Feature discovery checks `--feature`, `SPECIFY_FEATURE_DIRECTORY`, `.specify/fea
 
 - The agent saves questions and answer summaries as it goes. After an interruption, resume to incorporate them into the report. A confirmed answer can be corrected by recording a new one that cites its ID.
 - Write notes under **Manual Notes** in the English file. The helper preserves text outside the managed region and refuses to overwrite manual edits to the managed content or the generated Japanese file.
-- The agent calls `translate` once after the final English save. The helper copies fenced blocks verbatim, checks the returned line count, headings, identifiers and Markdown structure, then replaces the Japanese file only if the inputs are still current. These checks cannot establish translation accuracy.
-- If authentication, generation or validation fails, the English report remains available. An older Japanese file may be stale. Fix the error and use `--translate-only`. The helper skips the API call when the translation already matches the report body. No other model is used as a fallback.
+- After the final English save, the same agent translates only the ten report sections and sends Japanese Markdown to `translate --revision REV` on standard input. The helper checks the line count, headings, IDs, numbers, tables and fenced blocks before saving. These checks cannot establish translation accuracy.
+- If validation fails, the English report and any previous translation remain intact. Use `--translate-only` to retry. A current translation is reused. The helper refuses to overwrite manually edited or unmanaged files.
 
-To inspect the sample locally without calling Gemini, run this from the extension root:
+To inspect the sample locally, run this from the extension root:
 
 ```bash
 python3 scripts/review.py --feature examples/csv/specs/001-sales --interactive --resume context
@@ -102,7 +88,7 @@ python3 .specify/extensions/memory/scripts/speckit_memory.py plugins
 
 The registered Document Plugin API 2.0 target remains `.specify/memory/design-review.md`. It is a project index maintained by Memory. On `$speckit-memory-sync`, the generator extracts summaries, decision headings and findings from filtered English reviews under `specs/`. It ignores translations and uses a legacy review only when that feature has no English report in the supplied evidence. The index excludes interview logs, handwritten text and spec paths. Memory's collector can still receive full files, so leave sensitive information out of both reports.
 
-The generator only consumes the JSON provided by Memory. It never calls Gemini, reads raw files, starts sync or writes memory directly. Review commands use Memory's public reader when available.
+The generator only consumes the JSON provided by Memory. It never reads raw files, starts sync or writes memory directly. Review commands use Memory's public reader when available.
 
 ## Tests
 
@@ -110,4 +96,4 @@ The generator only consumes the JSON provided by Memory. It never calls Gemini, 
 python3 -m unittest discover -s tests -v
 ```
 
-The suite uses disposable projects and simulated Gemini HTTP responses. Registration tests require `specify`. Memory integration tests also require `../speckit-memory` or `SPECKIT_MEMORY_PATH`. Tests with missing prerequisites are skipped.
+The suite uses disposable projects and local translation fixtures. Registration tests require `specify`. Memory integration tests also require `../speckit-memory` or `SPECKIT_MEMORY_PATH`. Tests with missing prerequisites are skipped.

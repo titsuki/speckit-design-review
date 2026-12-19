@@ -6,7 +6,6 @@ import shutil
 import subprocess
 import sys
 import tempfile
-import tomllib
 import unittest
 
 REPO = Path(__file__).resolve().parents[1]
@@ -370,11 +369,7 @@ class ReviewTests(unittest.TestCase):
         before = constitution.read_bytes()
         self.run_cmd("specify", "extension", "add", REPO, "--dev")
         prompt = (self.root / command).read_text()
-        if integration == "gemini":
-            prompt = tomllib.loads(prompt)["prompt"]
-            self.assertIn("{{args}}", prompt)
-        else:
-            self.assertIn("$ARGUMENTS", prompt)
+        self.assertIn("$ARGUMENTS", prompt)
         self.assertLess(prompt.index("references/questions.md"), prompt.index("references/report.md"))
         self.assertLess(prompt.index("--auto sources"), prompt.index("--auto context"))
         self.assertLess(prompt.index("--auto context"), prompt.index("read --document"))
@@ -387,7 +382,7 @@ class ReviewTests(unittest.TestCase):
         for link in set(re.findall(r"\((frameworks/[^)]+\.md)\)", guide.read_text())):
             self.assertEqual((guide.parent / link).read_bytes(), (REPO / "references" / link).read_bytes())
         self.script = self.root / ".specify/extensions/design-review/scripts/review.py"
-        self.assertTrue(self.script.with_name("gemini.py").is_file())
+        self.assertTrue(self.script.with_name("translation.py").is_file())
         self.save()
         self.assertEqual(before, constitution.read_bytes())
 
@@ -398,10 +393,6 @@ class ReviewTests(unittest.TestCase):
     @unittest.skipUnless(shutil.which("specify"), "requires specify CLI")
     def test_claude(self):
         self.check_registration("claude", ".claude/skills/speckit-design-review/SKILL.md")
-
-    @unittest.skipUnless(shutil.which("specify"), "requires specify CLI")
-    def test_gemini(self):
-        self.check_registration("gemini", ".gemini/commands/speckit.design-review.toml")
 
     @unittest.skipUnless(shutil.which("specify") and (MEMORY / "extension.yml").is_file(),
                          "requires specify and SPECKIT_MEMORY_PATH")

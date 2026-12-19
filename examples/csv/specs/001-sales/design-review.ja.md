@@ -1,7 +1,7 @@
-<!-- design-review:ja source=62200a9c9deefff1e1476661bb22b94b6241e25b6d1c76cd8f46ee78ef382acd content=51a85fa67065804cac9acdaa031669a3f9a81d38832fe453b82a9962cd672ece -->
+<!-- design-review:ja source=62200a9c9deefff1e1476661bb22b94b6241e25b6d1c76cd8f46ee78ef382acd content=f5a9afe7fa9f636af4bc8ca395ba0adfe584b6b631e1b4f706c4521739ceabd3 -->
 # 設計レビュー — 月次売上の集計
 
-> 既存の日本語サンプルを再利用した架空の例です。Gemini の出力例ではありません。
+> 既存の日本語サンプルを再利用した架空の例です。
 
 ## 1. 設計概要
 
