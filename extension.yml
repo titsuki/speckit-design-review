@@ -2,7 +2,7 @@ schema_version: "1.0"
 extension:
   id: design-review
   name: Spec Kit Design Review
-  version: "0.2.0"
+  version: "0.2.1"
   description: Explain a feature design and review its assumptions automatically or in dialogue.
 requires:
   speckit_version: ">=1.0.4,<2.0.0"

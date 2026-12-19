@@ -1,3 +1,18 @@
+# New in 0.2.1:
+
++ Improvements:
+    + Update the `$bump-version` skill to use a fine-grained token scoped to this repository and stop remote writes if access is denied. Document the required permissions for maintainers. [2f7f2bd]
++ Removals:
+    + None.
++ Additions:
+    + None.
++ Fixes:
+    + None.
+
+The design review and translation commands behave as they did in 0.2.0.
+
+https://github.com/titsuki/speckit-design-review/tree/0.2.1
+
 # New in 0.2.0:
 
 + Improvements:
