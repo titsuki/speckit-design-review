@@ -16,7 +16,7 @@ Use the groups below as starting points. One answer can inform several sections.
 
 | Report section | Question groups | How to use the answers |
 |---|---|---|
-| 1 | All | Introduce the user, problem, inputs and result. Explain the most consequential choice, the main concern and what remains outside scope or unimplemented. |
+| 1 | All | Under **Feature Overview**, introduce the user, problem, inputs and result. Under **Key Findings**, explain the most consequential choice, the main concern and what remains outside scope or unimplemented. |
 | 2 | 1, 2, 6, 12 | Follow the operation from input to result. Show who does what, data movement, failures and unknown behavior in the diagram. Connect interfaces to code. Add a sequence or state diagram if needed. |
 | 3 | 2, 3, 4, 5, 6, 7, 10, 12 | Compare the material choices using the decision procedure below. Include any other group whose answer changes an option or its justification. |
 | 4 | 3 | Compare importance and confidence independently. Identify the strongest and weakest components and the consequences of weak evidence. |

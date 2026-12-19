@@ -1,6 +1,10 @@
 ## 1. Executive Summary
 
+### Feature Overview
+
 [User, task, inputs and outcome]
+
+### Key Findings
 
 [Key decision, main concern and scope]
 

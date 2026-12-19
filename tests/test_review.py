@@ -276,6 +276,8 @@ class ReviewTests(unittest.TestCase):
     def test_report_skeleton_matches_save_format(self):
         template = (REPO / "references/report.md").read_text(encoding="utf-8")
         self.assertEqual(re.findall(r"^## \d+\. (.+)$", template, re.M), list(review.HEADINGS))
+        summary = template.split("## 2. ", 1)[0]
+        self.assertEqual(re.findall(r"^### (.+)$", summary, re.M), ["Feature Overview", "Key Findings"])
         risks = template.split("## 5. ", 1)[1].split("## 6. ", 1)[0]
         self.assertRegex(risks, r"(?m)^### \[.+\]$")
         self.assertEqual(re.findall(r"^#### (.+)$", risks, re.M), ["Problem and impact", "Mitigation"])
