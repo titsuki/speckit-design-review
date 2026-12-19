@@ -7,7 +7,7 @@ The coding agent reviews the feature in English and translates its final report 
 | [design-review.en.md](examples/csv/specs/001-sales/design-review.en.md) | Authoritative review, diagrams, decisions, interview history and manual notes |
 | [design-review.ja.md](examples/csv/specs/001-sales/design-review.ja.md) | Japanese edition of the ten report sections, with the same IDs and diagrams |
 
-The linked reports are unedited output from **Spec Kit Design Review v0.2.1** with Spec Kit 1.0.4 and Codex CLI 0.171.0. A fresh Codex session ran `$speckit-design-review` in the default automatic mode using only the CSV example's [specification](examples/csv/specs/001-sales/spec.md), [plan](examples/csv/specs/001-sales/plan.md) and [tasks](examples/csv/specs/001-sales/tasks.md).
+The linked reports are unedited output from **Spec Kit Design Review v0.2.1** (development checkout at `0dd9d2f`) with Spec Kit 1.0.4 and Codex CLI 0.171.0. A fresh Codex session ran `$speckit-design-review` in the default automatic mode using only the CSV example's [specification](examples/csv/specs/001-sales/spec.md), [plan](examples/csv/specs/001-sales/plan.md) and [tasks](examples/csv/specs/001-sales/tasks.md).
 
 ## Installation
 
