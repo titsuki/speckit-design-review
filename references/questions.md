@@ -52,6 +52,10 @@ Keep earlier confirmations when new evidence conflicts and explain the discrepan
 
 ## The list of questions
 
+The introduction below and the **Original Questions** in groups 1–13 are quoted from Scott Berkun’s [*Making Things Happen*](https://www.oreilly.com/library/view/making-things-happen/9780596517717/) (O’Reilly Media, 2008), pp. 151–152. The passage appears in chapter 7, “Writing good specifications,” under “Reviews and feedback,” in the subsection “The list of questions.”
+
+This extension adds the group headings, interview topics and review guidance.
+
 There are some questions that need to be asked in every spec review based on the common things people have seen go wrong over the years. Even if asking tough questions doesn’t find specific issues, they do force the team to think more critically about what they are doing. Remember, this isn’t a final exam—it’s OK for everyone to know what the questions will be before they show up. It’s in your interest to make sure everyone walks into the review prepared.
 
 Because designing and spec writing are optimistic processes, it’s up to the people in the review to be skeptical and probe for things that might have been overlooked. (Be careful not to be mean. Being critical does not require going out of your way to be cruel or to make people feel bad. If a team is woefully under prepared for spec reviews, the responsibility is often as much on the team leaders as the individuals.) Even if the team knows the right questions, someone has to push and dig to make sure real answers come out.
