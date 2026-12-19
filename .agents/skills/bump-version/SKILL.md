@@ -7,9 +7,19 @@ description: Prepare or resume a Spec Kit Design Review release in this reposito
 
 Run from the root of `titsuki/speckit-design-review`. Use the requested scope. Preparing a bump does not authorize publishing it. Resume at the first incomplete step after inspecting the branch, PR, tags and release. If the user specifies no version, use the unreleased initial version or propose a patch, minor or major increment based on the changes and confirm the target before creating the branch.
 
+## Release credentials
+
+Use anonymous HTTPS for public reads. For writes, use only a short-lived fine-grained PAT selected for `titsuki/speckit-design-review` alone. The full process needs **Contents** and **Pull requests** set to **Read and write**. Publishing an already merged version needs only **Contents** write. Keep the automatic **Metadata** read access. Handle workflow changes separately.
+
+Use the maintainer's secret manager to inject `SPECKIT_DESIGN_REVIEW_RELEASE_TOKEN` only into the process making the authenticated request. Keep the token out of chat, command arguments, URLs, logs, Git configuration, tests and repository files. Confirm the repository and permissions with the maintainer if the credential's scope is unknown. A successful request cannot prove the token is restricted to one repository.
+
+For Git pushes use HTTPS to `https://github.com/titsuki/speckit-design-review.git` with a process-local credential helper that serves only this token for this path. Disable inherited helpers, interactive prompts and URL rewrites. For PRs and releases use the GitHub REST API under `https://api.github.com/repos/titsuki/speckit-design-review` with the token in the Authorization header. Do not follow redirects with credentials.
+
+If the token is missing or access is denied, stop remote writes and explain which operation needs access. Never fall back to SSH, saved CLI credentials, an app connection, the browser, a direct push to main or a temporary Actions workflow. Continue any independent local checks.
+
 ## 1. Start the bump branch
 
-- Check `git status --short --branch` and `git remote -v`. Fetch `origin/main` and tags with `git fetch origin main --tags`. Preserve unrelated work, using a separate worktree if needed.
+- Check `git status --short --branch` and verify that origin points to this repository. Fetch main and tags via the public HTTPS URL with `git fetch --tags https://github.com/titsuki/speckit-design-review.git refs/heads/main:refs/remotes/origin/main`. Preserve unrelated work, using a separate worktree if needed.
 - Set `version` to the target X.Y.Z without a leading v. Use `helper=.agents/skills/bump-version/scripts/release.py`. Read the current version with `python3 "$helper" check`.
 - Start from the fetched main tip with `git switch -c "bump-$version" origin/main`. If the branch or PR exists, inspect and resume it. Never reset a branch or replace an existing tag. For an already merged PR, continue at step 4.
 
@@ -25,27 +35,14 @@ Read `git log --no-merges --oneline PREVIOUS_TAG..HEAD` and the corresponding di
 
 ## 3. Review and merge
 
-Review the diff and cited commits. Stage only `extension.yml` and `CHANGELOG.md` for the bump and inspect the staged diff before committing as `Bump version to X.Y.Z`. When authorized, push the branch and open or reuse a PR to `main` with the release summary and test results. Use the GitHub integration or GitHub CLI.
+Review the diff and cited commits. Stage only `extension.yml` and `CHANGELOG.md` for the bump and inspect the staged diff before committing as `Bump version to X.Y.Z`. When authorized, push only the bump branch and open or reuse a PR to `main` with the release summary and test results (`POST /pulls`).
 
-Resolve review findings, rerun checks and verify the reviewed head still matches the PR. Merge only after review, required checks and authorization. If review is pending, report the PR link and stop here. Record the actual merged commit SHA from the merged PR.
+Resolve review findings, rerun checks and verify the reviewed head still matches the PR. Merge only after review, required checks and authorization. If review is pending, report the PR link and stop here. Send the reviewed head as `sha` in `PUT /pulls/{number}/merge`. Record the actual merged commit SHA from the merged PR.
 
 ## 4. Tag the merged commit and publish
 
 Fetch main and tags again. Verify the merged SHA belongs to `origin/main` with `git merge-base --is-ancestor "$merged" origin/main`. In a clean detached worktree at that exact SHA, run the version check and tests again. Use the merged commit even if main has advanced.
 
-With publication authorized, create and push an annotated tag for that commit.
+With publication authorized, create an annotated tag using `git tag -a "$version" "$merged" -m "Release $version"` and push only `refs/tags/$version` over authenticated HTTPS. On retries, reuse a tag only if it resolves to the merged commit. Verify the remote tag's peeled SHA before publishing. Stop on any discrepancy.
 
-```bash
-git tag -a "$version" "$merged" -m "Release $version"
-git push origin "refs/tags/$version"
-```
-
-On retries, reuse a tag only if it resolves to the merged commit. Verify the remote tag's peeled SHA before publishing. Stop on any discrepancy. Check for an existing GitHub Release for this tag. Create one only if absent, using the newest changelog entry as the release notes. With GitHub CLI, run from the verified worktree.
-
-```bash
-notes_file=$(mktemp) &&
-python3 "$helper" notes "$version" > "$notes_file" &&
-gh release create "$version" --verify-tag --title "$version" --notes-file "$notes_file"
-```
-
-If the CLI is unavailable, use GitHub's release form with the existing tag and the same notes. Verify the published release and report the PR, merge SHA, tag and release URL. Clearly identify any unpublished steps.
+Check `GET /releases/tags/{version}` and existing drafts. If absent, use `POST /releases` with the existing tag as `tag_name` and `name`, the merged SHA as `target_commitish` and the output of `python3 "$helper" notes "$version"` from the verified worktree as `body`. Verify the published release and report the PR, merge SHA, tag and release URL. Clearly identify any unpublished steps.

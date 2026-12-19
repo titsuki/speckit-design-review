@@ -96,6 +96,8 @@ See [CHANGELOG.md](CHANGELOG.md) for the changes in each version. The newest ent
 
 Maintainers can use the repository's [`$bump-version` skill](.agents/skills/bump-version/SKILL.md) in Codex. For example, `$bump-version prepare 0.2.1` starts a `bump-0.2.1` branch and updates the manifest and changelog together. After review and merge, the skill tags the merged commit as `0.2.1` and uses that entry for the GitHub Release when publication is requested.
 
+Local preparation needs no credentials. For remote writes, follow the [release credential instructions](.agents/skills/bump-version/SKILL.md#release-credentials). Use a short-lived [fine-grained personal access token](https://github.com/settings/personal-access-tokens/new) restricted to this repository. Grant **Contents** and **Pull requests** read and write access for the full release process. Leave **Workflows** disabled. The skill stops remote writes if the token is unavailable or denied.
+
 Run `python3 .agents/skills/bump-version/scripts/release.py check` from the repository root to verify the version locally. GitHub Actions also checks bump branch names and release tags against the manifest. The maintainer skill is excluded from extension installations.
 
 ## Tests
